@@ -1,0 +1,23 @@
+{% extends "index.html" %}
+{% block title %}Ethics{% endblock %}
+{% block content %}
+  <h3 class="mb-3">Ethics Panel</h3>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body">
+      <h5>🔒 Why PII redaction is important</h5>
+      <p>Tickets often contain emails, phone numbers, card numbers or employee IDs. Hiding them protects people's privacy, reduces damage if data leaks, and follows data-protection rules. In this app only the sanitized text is classified and stored.</p>
+    </div></div></div>
+    <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body">
+      <h5>⚖️ Possible bias in training data</h5>
+      <p>Our dataset is small and written by us. If some categories or writing styles have more examples, the model favours them. Tickets written in other languages, slang or with spelling mistakes may be classified worse.</p>
+    </div></div></div>
+    <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body">
+      <h5>⚠️ ML prediction limitations</h5>
+      <p>The model only learns word patterns. It does not understand meaning, so unseen words, tickets mixing two problems, or negations can give wrong answers. Confidence is a probability, not a guarantee. Priority uses simple keyword rules and can be fooled.</p>
+    </div></div></div>
+    <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body">
+      <h5>🧑‍💻 Why human verification is necessary</h5>
+      <p>A wrong category or low priority can delay a serious issue such as a server outage. A person should check low-confidence or high-impact tickets and correct mistakes. The "Correct AI" button keeps humans in control of the final decision.</p>
+    </div></div></div>
+  </div>
+{% endblock %}

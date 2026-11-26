@@ -1,0 +1,24 @@
+{% extends "index.html" %}
+{% block title %}Viva Questions{% endblock %}
+{% block content %}
+  <h3 class="mb-3">Viva Questions</h3>
+  <div class="accordion" id="vivaList">
+    {% set qa = [
+      ("What is TF-IDF?", "TF-IDF (Term Frequency – Inverse Document Frequency) converts text into numbers. A word gets a high score if it appears often in a ticket but is rare in other tickets, so words like 'printer' matter more than common words like 'the'."),
+      ("Why are explainability terms important?", "They show which words influenced the prediction. This builds trust, helps us find mistakes or bias in the model, and lets a human judge whether the AI reasoned sensibly."),
+      ("What is Human-in-the-Loop?", "It means a person reviews and corrects the AI's output. In this app the user can press 'Correct AI' and choose the right category, so the final decision is not left only to the machine."),
+      ("Give an example of a false prediction.", "The ticket 'Printer software crashes when I print' contains both printer and software words. The model may predict Printer when the correct category is Software. Another example: a ticket with unseen words may be wrongly put in Other."),
+      ("Why do we redact PII before classification?", "To protect privacy. Personal data such as emails, phone numbers and card numbers is not needed to find the category, so we hide it first. This also stops the model and the history from storing sensitive data, and avoids the model learning from personal details.")
+    ] %}
+    {% for q, a in qa %}
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button {{ '' if loop.first else 'collapsed' }}" data-bs-toggle="collapse" data-bs-target="#q{{ loop.index }}">Q{{ loop.index }}. {{ q }}</button>
+      </h2>
+      <div id="q{{ loop.index }}" class="accordion-collapse collapse {{ 'show' if loop.first }}" data-bs-parent="#vivaList">
+        <div class="accordion-body"><b>Answer:</b> {{ a }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}

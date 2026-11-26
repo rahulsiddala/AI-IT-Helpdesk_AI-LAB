@@ -1,0 +1,26 @@
+{% extends "index.html" %}
+{% block title %}Ticket History{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Ticket History</h3>
+    <button id="clearHistoryBtn" class="btn btn-outline-danger">Clear history</button>
+  </div>
+  <p class="text-muted small">Kept in memory for this session only. Only the sanitized ticket text is stored.</p>
+  <div class="card shadow-sm"><div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>#</th><th>Ticket (sanitized)</th><th>Category</th><th>Priority</th><th>Confidence</th><th>Human correction</th></tr></thead>
+      <tbody>
+      {% for h in history %}
+        <tr>
+          <td>{{ h.id }}</td><td>{{ h.ticket }}</td><td>{{ h.category }}</td>
+          <td><span class="badge prio-{{ h.priority }}">{{ h.priority }}</span></td>
+          <td>{{ h.confidence }}%</td>
+          <td>{{ h.correction if h.correction else '—' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No tickets analyzed yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div></div>
+{% endblock %}

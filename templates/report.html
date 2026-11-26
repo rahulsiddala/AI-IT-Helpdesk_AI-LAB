@@ -1,0 +1,53 @@
+{% extends "index.html" %}
+{% block title %}Practical Report{% endblock %}
+{% block content %}
+  <h3 class="mb-3">Practical 08 – Report</h3>
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <h5>Aim</h5>
+    <p>To build a simple web application that classifies IT helpdesk tickets using TF-IDF and Logistic Regression, assigns priority and team, hides personal data, explains the prediction and accepts human feedback.</p>
+  </div></div>
+
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <h5>Theory</h5>
+    <ul>
+      <li><b>Text preprocessing:</b> convert text to lower case, remove symbols and normalise "Wi-Fi" to "wifi".</li>
+      <li><b>TF-IDF:</b> gives each word a score = how often it appears in the ticket (TF) × how rare it is across all tickets (IDF). We use unigrams (single words) and bigrams (word pairs).</li>
+      <li><b>Logistic Regression:</b> a classifier that learns a weight for every TF-IDF feature. <code>predict_proba()</code> returns a probability for each of the six categories; the highest one is the prediction.</li>
+      <li><b>Priority analysis:</b> keyword rules (e.g. "production database" → Critical).</li>
+      <li><b>PII redaction:</b> Python regular expressions find emails, phone numbers, card numbers and employee IDs and replace them with placeholders.</li>
+      <li><b>Explainability:</b> words with the highest (TF-IDF value × model weight) for the predicted class are shown.</li>
+      <li><b>Human-in-the-Loop:</b> a person can correct the prediction; corrections are only stored for the session.</li>
+    </ul>
+  </div></div>
+
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <h5>Requirements</h5>
+    <ul class="mb-0">
+      <li>Python 3.12+, Flask, scikit-learn</li>
+      <li>HTML, CSS, Bootstrap 5, JavaScript (browser)</li>
+      <li>Install: <code>pip install flask scikit-learn</code> &nbsp; Run: <code>python app.py</code> &nbsp; Open: <code>http://127.0.0.1:5000/</code></li>
+    </ul>
+  </div></div>
+
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <h5>Result</h5>
+    <p>The model trained on 72 synthetic tickets (12 per category). Sample outputs:</p>
+    <div class="table-responsive"><table class="table table-sm table-bordered mb-0">
+      <thead class="table-light"><tr><th>Ticket</th><th>Category</th><th>Priority</th><th>Team</th></tr></thead>
+      <tbody>
+        <tr><td>My laptop cannot connect to office Wi-Fi.</td><td>Network</td><td>High</td><td>IT Network Team</td></tr>
+        <tr><td>My printer is offline and not printing.</td><td>Printer</td><td>Medium</td><td>Desktop Support</td></tr>
+        <tr><td>MS Excel crashes when opening.</td><td>Software</td><td>High</td><td>Software Support Team</td></tr>
+        <tr><td>The main server is not responding.</td><td>Server</td><td>High</td><td>IT Infrastructure</td></tr>
+        <tr><td>I forgot my password and cannot log in.</td><td>Account</td><td>High</td><td>Identity &amp; Access Team</td></tr>
+        <tr><td>Production database is down.</td><td>Server</td><td>Critical</td><td>IT Infrastructure</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small text-muted mt-2 mb-0">Confidence values may differ slightly on your machine. Tickets containing PII were shown with placeholders such as [EMAIL] and [PHONE] before classification.</p>
+  </div></div>
+
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <h5>Conclusion</h5>
+    <p class="mb-0">The practical shows how a simple ML pipeline (TF-IDF + Logistic Regression) can sort helpdesk tickets, and how privacy (PII redaction), transparency (important words) and human feedback make an AI system more responsible. Because the dataset is small, results are for demonstration and need human checking.</p>
+  </div></div>
+{% endblock %}

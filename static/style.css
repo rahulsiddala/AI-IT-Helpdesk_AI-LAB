@@ -1,0 +1,17 @@
+body { background: #f4f6fb; }
+.app-nav { background: linear-gradient(90deg, #4f46e5, #7c3aed); }
+.card { border: 0; border-radius: 14px; }
+.example { white-space: normal; }
+.bg-orange { background-color: #fd7e14; color: #fff; }
+.prio-Low { background: #198754; }
+.prio-Medium { background: #ffc107; color: #000; }
+.prio-High { background: #fd7e14; }
+.prio-Critical { background: #dc3545; }
+.console { background: #0f172a; color: #4ade80; padding: 16px; border-radius: 12px;
+           font-size: 13px; white-space: pre-wrap; min-height: 200px; }
+.chip { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 20px;
+        padding: 4px 12px; margin: 2px; font-size: 14px; }
+.chip small { opacity: .7; }
+.pii-box { background: #f8fafc; border-left: 4px solid #94a3b8; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+.stat-label { font-size: 12px; color: #64748b; text-transform: uppercase; }
+.stat-value { font-size: 20px; font-weight: 700; }
